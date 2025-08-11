@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Search India</title>
+    <style>
+        /* --- पिछले कोड से सभी स्टाइल यहाँ हैं --- */
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background-color: #f0f2f5; }
+        .header { background-color: #f8f9fa; padding: 20px 0; text-align: center; font-size: 2.5em; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: flex; justify-content: center; align-items: center; position: relative; z-index: 10; }
+        #flag { font-size: 1.2em; margin-right: 15px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        #app-title { background: linear-gradient(90deg, #FF9933, #FFFFFF, #138808, #000080); background-size: 400% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: animateGradient 5s linear infinite; }
+        @keyframes animateGradient { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+        .search-container { text-align: center; padding: 20px; background-color: #ffffff; margin: 20px auto; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); max-width: 800px; }
+        #search-input { width: 70%; padding: 12px; font-size: 1em; border: 2px solid #ddd; border-radius: 25px 0 0 25px; outline: none; transition: border-color 0.3s; }
+        #search-input:focus { border-color: #4A90E2; }
+        #search-button { padding: 12px 25px; font-size: 1em; background-color: #4A90E2; color: white; border: 2px solid #4A90E2; border-radius: 0 25px 25px 0; cursor: pointer; margin-left: -5px; transition: background-color 0.3s; }
+        #search-button:hover { background-color: #357ABD; }
+        #filter-container { margin-top: 15px; }
+        .filter-btn { padding: 8px 15px; margin: 5px; border: 1px solid #ccc; border-radius: 15px; background-color: #f1f1f1; cursor: pointer; }
+        .filter-btn.active { background-color: #007bff; color: white; border-color: #007bff; }
+        #results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; padding: 20px; min-height: 40vh; }
+        .image-card { border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); background-color: white; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.3s, box-shadow 0.3s; }
+        .image-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.15); }
+        .image-card img { width: 100%; height: 220px; object-fit: cover; }
+        .download-button { width: 100%; padding: 12px; background-color: #28a745; color: white; text-align: center; text-decoration: none; border: none; cursor: pointer; font-size: 1em; font-weight: bold; transition: background-color 0.3s; }
+        .download-button:hover:not(:disabled) { background-color: #218838; }
+        .download-button:disabled { background-color: #5c6b60; cursor: not-allowed; }
+        .message { text-align: center; padding: 20px; font-size: 1.1em; color: #555; }
+        .ads-container { padding: 10px 0; display: flex; justify-content: center; align-items: center; background-color: #f0f2f5; min-height: 50px; }
+        #gift-button { position: fixed; bottom: 20px; right: 20px; background-color: #ff4757; color: white; padding: 15px 25px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 1.1em; box-shadow: 0 5px 15px rgba(0,0,0,0.3); z-index: 1000; transition: transform 0.2s; }
+        #gift-button:hover { transform: scale(1.1); }
+        #ad-modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); justify-content: center; align-items: center; }
+        .modal-content { background-color: #fefefe; margin: auto; padding: 20px; border-radius: 10px; width: auto; max-width: 350px; position: relative; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.4); }
+        .close-button { color: #aaa; position: absolute; top: 5px; right: 15px; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close-button:hover { color: black; }
+    </style>
+</head>
+<body>
+
+    <!-- सभी HTML तत्व यहाँ हैं -->
+    <div class="header"> <span id="flag">🇮🇳</span> <span id="app-title">Image Search India</span> </div>
+    <div class="ads-container"> <script type="text/javascript"> atOptions = { 'key' : '1972590361613ad8673f5c9369c50afc', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} }; </script> <script type="text/javascript" src="//www.highperformanceformat.com/1972590361613ad8673f5c9369c50afc/invoke.js"></script> </div>
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="दुनिया में कुछ भी खोजें...">
+        <button id="search-button">Search</button>
+        <div id="filter-container">
+            <button class="filter-btn active" data-type="all">सभी</button>
+            <button class="filter-btn" data-type="photo">फोटो (JPG)</button>
+            <button class="filter-btn" data-type="illustration">चित्र/वेक्टर (PNG)</button>
+        </div>
+    </div>
+    <div class="message" id="message"></div>
+    <div id="results-grid"></div>
+    <div class="ads-container"> <script type="text/javascript"> atOptions = { 'key' : '1972590361613ad8673f5c9369c50afc', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} }; </script> <script type="text/javascript" src="//www.highperformanceformat.com/1972590361613ad8673f5c9369c50afc/invoke.js"></script> </div>
+    <a href="https://amzn.to/455K72T" id="gift-button" target="_blank"> फ़्री गिफ़्ट 🎁 </a>
+    <div id="ad-modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <p><strong>विज्ञापन</strong></p>
+            <p style="font-size:0.8em; color:#555;">आपकी इमेज डाउनलोड हो रही है...</p>
+            <script type="text/javascript">
+                atOptions = { 'key' : '1972590361613ad8673f5c9369c50afc', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/1972590361613ad8673f5c9369c50afc/invoke.js"></script>
+        </div>
+    </div>
+
+    <script>
+        const searchButton = document.getElementById('search-button');
+        const searchInput = document.getElementById('search-input');
+        const resultsGrid = document.getElementById('results-grid');
+        const messageDiv = document.getElementById('message');
+        const filterContainer = document.getElementById('filter-container');
+        const adModal = document.getElementById('ad-modal');
+        const closeButton = document.querySelector('.close-button');
+
+        // महत्वपूर्ण: 'YOUR_API_KEY' को अपनी Pixabay API कुंजी से बदलें
+        const API_KEY = '51717072-f93a66c24664b10a2daf678da';
+        const PIXABAY_URL = `https://pixabay.com/api/?key=${API_KEY}`;
+        
+        function displayImages(images) {
+            resultsGrid.innerHTML = '';
+            images.forEach(image => {
+                const imageCard = document.createElement('div');
+                imageCard.classList.add('image-card');
+                const imgElement = document.createElement('img');
+                imgElement.src = image.webformatURL;
+                imgElement.alt = image.tags;
+                const downloadButton = document.createElement('button');
+                downloadButton.classList.add('download-button');
+                downloadButton.textContent = 'Download HD';
+                const fileUrl = image.largeImageURL;
+                const extension = fileUrl.substring(fileUrl.lastIndexOf('.'));
+                const filename = `ImageSearchIndia_${image.id}${extension}`;
+                downloadButton.dataset.url = fileUrl;
+                downloadButton.dataset.filename = filename;
+                imageCard.appendChild(imgElement);
+                imageCard.appendChild(downloadButton);
+                resultsGrid.appendChild(imageCard);
+            });
+        }
+        
+        async function searchImages() {
+            const query = searchInput.value;
+            if (!query) return;
+            const activeFilter = filterContainer.querySelector('.active').dataset.type;
+            resultsGrid.innerHTML = '';
+            messageDiv.textContent = `"${query}" के लिए खोज रहा है...`;
+            try {
+                const response = await fetch(`${PIXABAY_URL}&q=${encodeURIComponent(query)}&image_type=${activeFilter}&per_page=51&safesearch=true`);
+                const data = await response.json();
+                if (data.hits.length > 0) { messageDiv.textContent = ''; displayImages(data.hits); } 
+                else { messageDiv.textContent = `"${query}" के लिए कोई परिणाम नहीं मिला।`; }
+            } catch (error) { console.error('Error:', error); messageDiv.textContent = 'त्रुटि हुई।'; }
+        }
+
+        async function loadInitialImages() {
+            messageDiv.textContent = 'लोकप्रिय छवियां लोड हो रही हैं...';
+            try {
+                const response = await fetch(`${PIXABAY_URL}&q=popular+wallpaper&image_type=all&per_page=51&safesearch=true`);
+                const data = await response.json();
+                if (data.hits.length > 0) { messageDiv.textContent = ''; displayImages(data.hits); }
+                else { messageDiv.textContent = 'छवियां लोड नहीं हो सकीं।'; }
+            } catch (error) { console.error('Initial load error:', error); messageDiv.textContent = 'त्रुटि हुई।'; }
+        }
+        
+        // === अपडेट किया गया और विश्वसनीय डाउनलोड फ़ंक्शन ===
+        async function forceDownload(button, url, filename) {
+            const originalText = button.textContent;
+            button.textContent = 'डाउनलोड हो रहा है...';
+            button.disabled = true;
+
+            try {
+                // Step 1: fetch API का उपयोग करके इमेज डेटा प्राप्त करें
+                const response = await fetch(url);
+                if (!response.ok) throw new Error(`नेटवर्क से जवाब नहीं मिला: ${response.statusText}`);
+
+                // Step 2: इमेज डेटा को एक Blob (बाइनरी लार्ज ऑब्जेक्ट) में बदलें
+                const blob = await response.blob();
+                
+                // Step 3: Blob के लिए एक अस्थायी URL बनाएं
+                const objectUrl = window.URL.createObjectURL(blob);
+                
+                // Step 4: एक अस्थायी <a> (लिंक) टैग बनाएं
+                const anchor = document.createElement('a');
+                anchor.href = objectUrl;
+                anchor.download = filename; // यह सबसे महत्वपूर्ण हिस्सा है जो फ़ाइल को सेव करने के लिए कहता है
+                
+                // Step 5: इस अस्थायी लिंक को पेज में जोड़ें
+                document.body.appendChild(anchor);
+                
+                // Step 6: जावास्क्रिप्ट से इस लिंक पर क्लिक करें (यही डाउनलोड शुरू करता है)
+                anchor.click();
+                
+                // Step 7: लिंक को पेज से हटा दें
+                document.body.removeChild(anchor);
+                
+                // Step 8: मेमोरी खाली करने के लिए अस्थायी URL को हटा दें
+                window.URL.revokeObjectURL(objectUrl);
+
+            } catch (error) {
+                console.error('Download Error:', error);
+                alert(`डाउनलोड विफल हुआ। कृपया अपने ब्राउज़र की सेटिंग जांचें या पुनः प्रयास करें।\nत्रुटि: ${error.message}`);
+            } finally {
+                // Step 9: चाहे कुछ भी हो, बटन को उसकी मूल स्थिति में वापस लाएं
+                button.textContent = originalText;
+                button.disabled = false;
+            }
+        }
+
+        // --- इवेंट लिस्नर ---
+        document.addEventListener('DOMContentLoaded', () => {
+             if (API_KEY === 'YOUR_API_KEY' || API_KEY === '') {
+                 messageDiv.innerHTML = "<strong>त्रुटि:</strong> कृपया कोड में अपनी Pixabay <strong>API कुंजी</strong> डालें।";
+                 return;
+             }
+            loadInitialImages();
+        });
+        
+        searchButton.addEventListener('click', searchImages);
+        searchInput.addEventListener('keyup', (event) => { if (event.key === 'Enter') searchImages(); });
+        
+        filterContainer.addEventListener('click', (event) => {
+            if (event.target.classList.contains('filter-btn')) {
+                filterContainer.querySelector('.active').classList.remove('active');
+                event.target.classList.add('active');
+                searchImages();
+            }
+        });
+
+        resultsGrid.addEventListener('click', function(event) {
+            if (event.target.classList.contains('download-button')) {
+                const button = event.target;
+                const url = button.dataset.url;
+                const filename = button.dataset.filename;
+                forceDownload(button, url, filename);
+                adModal.style.display = 'flex';
+            }
+        });
+        
+        closeButton.addEventListener('click', () => { adModal.style.display = 'none'; });
+        window.addEventListener('click', (event) => { if (event.target == adModal) { adModal.style.display = 'none'; } });
+
+    </script>
+</body>
+</html>
